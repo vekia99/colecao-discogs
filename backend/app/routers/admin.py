@@ -1,12 +1,11 @@
 """Rotina de "baixar do Discogs e substituir a coleção" (backend/importer/
 import_collection.py --refresh), disparável pelo app em vez de precisar
 abrir o terminal — mas com a mesma regra de sempre: só roda a partir do
-notebook, nunca em produção (ver CLAUDE.md: o token do Discogs nunca vai pro
+seu computador, nunca em produção (ver CLAUDE.md: o token do Discogs nunca vai pro
 servidor; aqui reforçamos isso no próprio código, não só por convenção).
 
 Guarda dupla, independente uma da outra:
-  1. Rodando em produção, a rotina fica bloqueada: basta PRODUCAO=1 no .env
-     do servidor (RENDER, injetado pelo Render.com, também vale).
+  1. Rodando em produção (PRODUCAO=1 no .env do servidor), a rotina fica bloqueada.
   2. DISCOGS_TOKEN/DISCOGS_USERNAME têm que estar configurados (mesma
      exigência que o script de linha de comando já tinha).
 """
@@ -34,7 +33,7 @@ _state: dict = {
 
 
 def _running_in_production() -> bool:
-    return bool(os.environ.get("PRODUCAO")) or bool(os.environ.get("RENDER"))
+    return bool(os.environ.get("PRODUCAO"))
 
 
 def _has_discogs_credentials() -> bool:
@@ -72,7 +71,7 @@ def refresh_collection_status():
 @router.post("/refresh-collection")
 def refresh_collection():
     if _running_in_production():
-        raise HTTPException(status_code=403, detail="Essa rotina só roda a partir do notebook, nunca em produção.")
+        raise HTTPException(status_code=403, detail="Essa rotina só roda a partir do seu computador, nunca em produção.")
     if not _has_discogs_credentials():
         raise HTTPException(status_code=503, detail="DISCOGS_TOKEN/DISCOGS_USERNAME não configurados neste ambiente.")
 

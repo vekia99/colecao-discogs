@@ -1,13 +1,11 @@
 -- "Artista mais tocado": cada execução conta para o artista DA FAIXA tocada
--- (pedido do usuário — antes contava para o artista do álbum, e coletâneas
--- apareciam como "Various"). Mesma regra da coluna artista_faixa da
+-- (numa coletânea, o cantor de cada faixa, e não "Various"). Mesma regra da coluna artista_faixa da
 -- planilha (discogs_colecao.py):
 --   1. artista(s) principal(is) da própria faixa (track_artists.is_main);
 --   2. senão, os da obra/medley (linha "index") à qual a sub-faixa pertence;
 --   3. senão, os do álbum (release_artists).
 -- Calculado na hora da consulta (não é snapshot): uma correção do artista
--- da faixa muda o ranking. Redefine a view de 002_listening_schema.sql — fica
--- aqui porque usa track_artists.is_main, criada em 006.
+-- da faixa muda o ranking. Fica aqui porque usa track_artists.is_main, criada em 006.
 
 CREATE OR REPLACE VIEW v_play_artists AS
 SELECT DISTINCT pe.id AS play_id, pe.duration_seconds, pe.played_at, who.artist_id

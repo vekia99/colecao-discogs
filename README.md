@@ -43,7 +43,7 @@ A arquitetura e as regras que o código precisa manter estão no
 
 ## Instalação
 
-Requisitos: Python 3.10+, Node 20+, PostgreSQL 14+ (ou Docker) e uma conta no
+Requisitos: Python 3.9+, Node 20+, PostgreSQL 14+ (ou Docker) e uma conta no
 Discogs com a sua coleção cadastrada.
 
 ```bash

@@ -1,9 +1,6 @@
-// Cliente HTTP fino pra API. Em produção o front é servido pelo mesmo
-// serviço FastAPI (ver backend/app/main.py), então BASE_URL fica vazio e as
-// chamadas são relativas (/api/...). Em dev, o Vite faz proxy de /api pro
-// backend local (ver server.proxy em vite.config.ts), então BASE_URL
-// continua vazio nos dois casos — só é preciso setar VITE_API_URL num caso
-// raro de API rodando em outro endereço (ver frontend/.env.example).
+// Cliente HTTP fino pra API. As chamadas são sempre relativas (/api/...): em
+// produção o front é servido pelo próprio FastAPI (backend/app/main.py) e em
+// dev o Vite faz proxy de /api pro backend local (server.proxy em vite.config.ts).
 import type {
   AlbumDetail,
   AlbumListItem,
@@ -26,10 +23,8 @@ import type {
   WearPartInfo,
 } from "./types";
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? "";
-
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE_URL}${path}`, {
+  const res = await fetch(path, {
     headers: { "Content-Type": "application/json" },
     ...init,
   });

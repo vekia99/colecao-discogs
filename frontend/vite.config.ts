@@ -13,10 +13,9 @@ export default defineConfig({
     host: true,
     proxy: {
       // Chamadas de API do front sempre são relativas (/api/..., ver
-      // src/api/client.ts) e passam por aqui até o backend local. Isso
-      // evita depender de VITE_API_URL/CORS: o navegador (inclusive o do
-      // celular) só fala com a origem do Vite, nunca direto com o backend
-      // — igual à produção, onde os dois já são a mesma origem.
+      // src/api/client.ts) e passam por aqui até o backend local: o navegador
+      // (inclusive o do celular) só fala com a origem do Vite, sem CORS,
+      // igual à produção, onde os dois já são a mesma origem.
       '/api': {
         target: 'http://localhost:8000',
         changeOrigin: true,

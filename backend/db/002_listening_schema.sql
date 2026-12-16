@@ -50,21 +50,8 @@ SELECT
 FROM play_events
 GROUP BY release_id;
 
--- "Artista mais tocado": esta é a versão original (artista do álbum). Ela é
--- REDEFINIDA em 009_artist_play_attribution.sql (artista da própria faixa),
--- que roda depois a cada startup — é aquela que vale.
-CREATE OR REPLACE VIEW v_artist_play_stats AS
-SELECT
-    ra.artist_id,
-    a.name                                     AS artist_name,
-    COUNT(*)                                   AS play_count,
-    COALESCE(SUM(pe.duration_seconds), 0)      AS seconds_total,
-    MAX(pe.played_at)                          AS last_played_at
-FROM play_events pe
-JOIN release_artists ra ON ra.release_id = pe.release_id
-JOIN artists a ON a.id = ra.artist_id
-WHERE ra.artist_id IS NOT NULL
-GROUP BY ra.artist_id, a.name;
+-- "Artista mais tocado" (v_artist_play_stats) fica em 009_artist_play_attribution.sql,
+-- porque depende de colunas criadas em 006.
 
 -- Resumo único usado na topbar do app.
 CREATE OR REPLACE VIEW v_topbar_stats AS

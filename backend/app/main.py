@@ -1,5 +1,5 @@
 """App FastAPI: expõe a API sob /api/* e, em produção, serve o build estático
-do frontend (frontend/dist) — um único serviço (em produção).
+do frontend (frontend/dist): um processo só, mesma origem, sem CORS.
 
 Rodar em dev:
     uvicorn backend.app.main:app --reload --port 8000
@@ -10,7 +10,6 @@ from __future__ import annotations
 import os
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
 from backend.app.config import settings
@@ -18,14 +17,6 @@ from backend.common import db as dbmod
 from backend.app.routers import admin, albums, artists, editor, laser, needle, plays, stats, tracks
 
 app = FastAPI(title="Minha Coleção API")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origins,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 
 @app.on_event("startup")
 def startup():

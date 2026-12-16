@@ -1,5 +1,4 @@
-"""Configuração da API lida de variáveis de ambiente (.env em dev, variáveis
-do .env)."""
+"""Configuração da API lida de variáveis de ambiente (ou do .env)."""
 
 from __future__ import annotations
 
@@ -19,10 +18,6 @@ class Settings:
     frontend_dist: str = os.environ.get(
         "FRONTEND_DIST", os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist")
     )
-    # origens extras liberadas por CORS durante desenvolvimento (vite dev server).
-    cors_origins: list[str] = [
-        o.strip() for o in os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()
-    ]
 
 
 settings = Settings()

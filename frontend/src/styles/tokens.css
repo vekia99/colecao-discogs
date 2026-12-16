@@ -40,8 +40,6 @@
   --font-size-base: 0.95rem;
   --font-size-md:   1.05rem;
   --font-size-lg:   1.25rem;
-  --font-size-xl:   1.55rem;
-  --font-weight-regular: 400;
   --font-weight-medium:  550;
   --font-weight-bold:    700;
   --line-height-tight: 1.2;
@@ -59,7 +57,6 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
-  --shadow-card:  0 2px 10px rgba(0, 0, 0, 0.35);
   --shadow-modal: 0 -8px 30px rgba(0, 0, 0, 0.5);
 
   /* --- layout do app-shell --- */

@@ -1,5 +1,5 @@
 """Leva para outro banco (ex.: o banco de um servidor) os dados do Discogs já
-baixados num banco (ex.: o local do notebook), sem consultar o Discogs de
+baixados num banco (ex.: o do seu computador), sem consultar o Discogs de
 novo.
 
 Por que existe: importar direto do Discogs para produção é lento por dois

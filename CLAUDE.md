@@ -108,8 +108,8 @@ heading/index). Nada fica pendente no aparelho; fechar o app é seguro.
 
 ## Segurança
 
-- O `DISCOGS_TOKEN` fica só no `.env` do computador. Com `PRODUCAO=1` (ou
-  `RENDER`) no ambiente, a API recusa a importação pelo app (`admin.py`).
+- O `DISCOGS_TOKEN` fica só no `.env` do computador. Com `PRODUCAO=1` no
+  ambiente, a API recusa a importação pelo app (`admin.py`).
 - Nunca passe URL de banco com senha como argumento de linha de comando
   (aparece em `ps`); use variável de ambiente ou arquivo.
 - `.env`, `dados/` (planilhas pessoais) e `.discogs_cache/` ficam fora do git.

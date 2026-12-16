@@ -19,7 +19,6 @@ ids do banco (release, cópia, faixa) — não vão para o CSV.
 
 from __future__ import annotations
 
-import re
 from zoneinfo import ZoneInfo
 
 from psycopg2.extras import RealDictCursor
@@ -32,13 +31,9 @@ from backend.importer.discogs_colecao import (  # noqa: E402  (reexportados para
     COLUNAS_DISCO,
     COLUNAS_FAIXA,
     COLUNAS_FINAIS,
-    RE_COMPOSITOR,
     achatar_faixas,
     compositores,
     faixas_do_credito,
-    formatar_creditos,
-    juntar_artistas,
-    limpa,
     linhas_do_disco,
     nome_artista,
     segundos,

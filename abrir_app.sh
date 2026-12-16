@@ -12,11 +12,6 @@ cd "$(dirname "$0")"
 FRONTEND_URL="http://localhost:5173"
 API_HEALTH_URL="http://localhost:8000/api/health"
 
-if [ $# -gt 0 ] && [ "$1" != "--dev" ]; then   # --dev aceito por compatibilidade
-  echo "uso: $0   (sem parâmetros)"
-  exit 1
-fi
-
 # Abre o navegador (macOS: open; Linux: xdg-open).
 abrir_navegador() {
   if command -v open >/dev/null; then open "$1"
