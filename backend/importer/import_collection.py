@@ -8,7 +8,7 @@ Requer DISCOGS_TOKEN, DISCOGS_USERNAME e DATABASE_URL em .env (ver .env.example)
 Importante: pode ser rodado quantas vezes for preciso para atualizar a
 coleção (novos itens, preços/community stats, tracklist corrigida etc.) sem
 perder o histórico de audição gravado em play_events — ver o comentário em
-upsert_tracks() e em backend/db/002_listening_schema.sql.
+upsert_tracks() e em backend/db/002_audicao.sql.
 """
 
 from __future__ import annotations

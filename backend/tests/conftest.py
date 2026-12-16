@@ -50,10 +50,10 @@ def db_conn():
     dbmod.apply_schema(conn)
     with conn.cursor() as cur:
         cur.execute("TRUNCATE releases, artists, labels RESTART IDENTITY CASCADE")
-        # corrections não tem FK (de propósito, ver 007_corrections.sql),
+        # corrections não tem FK (de propósito, ver 003_correcoes.sql),
         # então o CASCADE acima não chega nela
         cur.execute("TRUNCATE corrections")
-        # agulha e laser também não têm FK (ver 003 e 010)
+        # agulha e laser também não têm FK (ver 002_audicao.sql)
         cur.execute("TRUNCATE needles, lasers RESTART IDENTITY")
     conn.commit()
     yield conn

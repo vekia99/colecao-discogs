@@ -1,5 +1,5 @@
 """Correções manuais sobre os dados do Discogs (tabela `corrections`,
-backend/db/007_corrections.sql).
+backend/db/003_correcoes.sql).
 
 Fluxo:
   - Quem corrige (tela de edição do app, carga da planilha CSV) chama

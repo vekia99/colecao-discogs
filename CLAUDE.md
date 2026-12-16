@@ -23,10 +23,14 @@ de laser, faixas ouvidas e horas totais.
 ## Arquitetura
 
 - **Backend**: Python + FastAPI + psycopg2, SQL direto (sem ORM).
-  `backend/db/NNN_*.sql` é aplicado em ordem a cada subida da API; todo arquivo
-  precisa ser idempotente (`IF NOT EXISTS`, `CREATE OR REPLACE`). Mudança de
-  schema = arquivo novo com o próximo número. `CREATE OR REPLACE VIEW` só aceita
-  coluna nova no fim.
+  O schema está em três arquivos, aplicados em ordem a cada subida da API:
+  `backend/db/001_discogs.sql` (coleção), `002_audicao.sql` (execuções,
+  agulha, laser e views) e `003_correcoes.sql`. Tudo precisa ser idempotente
+  (`IF NOT EXISTS`, `CREATE OR REPLACE`). Para mudar o schema, edite o arquivo
+  do assunto: tabela nova = `CREATE TABLE IF NOT EXISTS`; coluna nova em tabela
+  que já existe = `ALTER TABLE … ADD COLUMN IF NOT EXISTS` (o `CREATE TABLE`
+  não altera bancos já instalados); `CREATE OR REPLACE VIEW` só aceita coluna
+  nova no fim da view.
 - **Frontend**: React + TypeScript + Vite, sem router e sem biblioteca de
   estado. O app é um shell fixo com abas e janelas (`components/Modal.tsx`) em
   memória, não páginas com URL.
@@ -41,8 +45,8 @@ de laser, faixas ouvidas e horas totais.
 
 É a regra mais importante do projeto.
 
-1. O histórico fica em `play_events` (`002_listening_schema.sql`), separado das
-   tabelas do Discogs (`001_discogs_schema.sql`). O importador nunca toca nele.
+1. O histórico fica em `play_events` (`002_audicao.sql`), separado das
+   tabelas do Discogs (`001_discogs.sql`). O importador nunca toca nele.
 2. `play_events.track_id` → `tracks(id)` com `ON DELETE RESTRICT`: o banco
    recusa apagar uma faixa que tem histórico.
 3. O importador **nunca apaga e recria faixas**. `match_existing_tracks()`
@@ -97,7 +101,7 @@ Créditos do Discogs: do disco inteiro, do disco com faixas indicadas
 A ficha de uma faixa = créditos da obra (index pai) + próprios + os do disco
 que a indicam (`backend/app/utils/credits.py`). No ranking de artistas, cada
 execução conta para o artista principal da faixa; senão, da obra; senão, do
-álbum (`009_artist_play_attribution.sql`).
+álbum (view `v_play_artists`, em `002_audicao.sql`).
 
 ## Registrar execução
 

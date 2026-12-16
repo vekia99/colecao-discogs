@@ -2,7 +2,7 @@
 aberta pelo botão ✏️ da topbar).
 
 Edita as mesmas tabelas que o importador do Discogs preenche
-(001_discogs_schema.sql) — release, artistas principais, participantes
+(001_discogs.sql) — release, artistas principais, participantes
 (extraartists), selos, formato, gêneros/estilos, capa e faixas. Tudo é
 gravado numa única transação por "Salvar" (PUT do release inteiro): ou
 grava tudo ou nada.

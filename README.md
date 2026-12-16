@@ -24,7 +24,8 @@ máquina ou numa rede privada (ex.: Tailscale), nunca exposto na internet aberta
 
 ```
 backend/
-  db/          schema SQL (001…010), aplicado em ordem toda vez que a API sobe
+  db/          schema SQL, aplicado em ordem toda vez que a API sobe:
+               001_discogs (coleção), 002_audicao (execuções, agulha, laser, views), 003_correcoes
   common/      conexão com o Postgres e correções manuais (corrections.py)
   importer/    importa a coleção do Discogs, copia entre bancos, exporta/importa planilha
   app/         API FastAPI; em produção serve também o frontend buildado

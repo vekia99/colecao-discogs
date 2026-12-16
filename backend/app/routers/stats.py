@@ -1,6 +1,6 @@
 """Estatísticas agregadas de audição — usadas pela topbar e pela tela de
 Estatísticas do app. Fonte: play_events e as views em
-backend/db/002_listening_schema.sql."""
+backend/db/002_audicao.sql."""
 
 from __future__ import annotations
 
