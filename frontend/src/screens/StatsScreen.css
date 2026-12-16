@@ -1,0 +1,67 @@
+.stats-tabs {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.stats-tab {
+  flex: 1;
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.stats-tab.is-active {
+  background: var(--color-accent-bg);
+  color: var(--color-accent-strong);
+  font-weight: var(--font-weight-medium);
+}
+
+.stats-ranking {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-ranking-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stats-ranking-position {
+  flex: 0 0 20px;
+  color: var(--color-text-faint);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-ranking-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.stats-ranking-title {
+  font-size: var(--font-size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-ranking-subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-ranking-count {
+  flex: 0 0 auto;
+  font-size: var(--font-size-xs);
+  color: var(--color-accent-strong);
+}

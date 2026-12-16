@@ -1,0 +1,5 @@
+# Dependências só de desenvolvimento/teste — não vão pra imagem de produção
+# (o Dockerfile só instala backend/requirements.txt).
+-r requirements.txt
+pytest>=8,<9
+httpx  # TestClient do FastAPI (testes da API de edição)

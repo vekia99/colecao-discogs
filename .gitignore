@@ -1,0 +1,24 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+pgdata/
+.DS_Store
+
+
+# build do frontend e dependências (frontend/.gitignore já cobre isso
+# localmente; repetido aqui por clareza e por segurança se alguém rodar
+# `npm run build` fora de frontend/)
+frontend/dist/
+frontend/node_modules/
+node_modules/
+logs/
+
+# cache do script discogs_colecao.py (um JSON por disco baixado do Discogs)
+.discogs_cache/
+
+# planilhas da coleção (dados pessoais; cópia de trabalho local, fora do git)
+dados/

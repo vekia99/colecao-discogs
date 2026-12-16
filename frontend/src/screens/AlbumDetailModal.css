@@ -1,0 +1,137 @@
+.album-detail-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.album-detail-artists {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.album-detail-year-media {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.album-detail-plays,
+.album-detail-copies {
+  font-size: var(--font-size-xs);
+  color: var(--color-accent-strong);
+}
+
+.album-detail-copies {
+  color: var(--color-text-faint);
+}
+
+.album-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-top: var(--space-md);
+}
+
+.album-detail-tag {
+  padding: 2px var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.album-detail-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-faint);
+  padding: var(--space-xs) 0;
+}
+
+.album-detail-credits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.album-detail-credits li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.album-detail-credit-name {
+  color: var(--color-text);
+}
+
+.album-detail-credit-role {
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.album-detail-credit-tracks {
+  color: var(--color-text-faint);
+  white-space: nowrap;
+}
+
+.album-detail-labels {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.album-detail-edit {
+  align-self: flex-start;
+  margin-top: var(--space-xs);
+}
+
+.album-detail-credits li.album-detail-copy {
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.album-detail-copy-notes {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.album-detail-track-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.album-detail-track-meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* "✔ Ouvi o lado A / o LP inteiro": registra várias faixas de uma vez */
+.album-detail-listened {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-2xs);
+}
+
+.album-detail-listened-btn {
+  min-height: 34px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-bg);
+  color: var(--color-accent-strong);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.album-detail-listened-btn:active {
+  transform: scale(0.96);
+}
+
+.album-detail-listened-btn:disabled {
+  opacity: 0.6;
+}

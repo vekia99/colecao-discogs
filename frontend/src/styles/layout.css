@@ -1,0 +1,235 @@
+/* Utilitários de layout compartilhados entre telas — evita repetir a mesma
+ * regra em cada Screen.css. Continua "nível global" no sentido do CLAUDE.md:
+ * qualquer tela nova reaproveita essas classes em vez de reinventar. */
+
+.screen {
+  padding: var(--space-md);
+  padding-bottom: calc(var(--space-xl) + env(safe-area-inset-bottom));
+}
+
+.screen-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-faint);
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.section-title:first-child {
+  margin-top: 0;
+}
+
+.empty-state,
+.loading-state,
+.error-state {
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.error-state {
+  color: var(--color-danger);
+}
+
+/* Grade de "cards de resumo" (valor grande + rótulo) — usada pela tela de
+ * Estatísticas e pela de Coleção. */
+.stats-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+/* variante de 3 colunas (Estatísticas: agulha · laser · total), com
+ * respiro menor pra caber no celular */
+.stats-summary-3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+}
+
+.stats-summary-3 .stats-summary-card {
+  padding: var(--space-sm);
+}
+
+/* legenda acima de uma grade de resumo ("Horas ouvidas") */
+.stats-summary-caption {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-faint);
+  margin: var(--space-sm) 0 var(--space-2xs);
+}
+
+.stats-summary-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.stats-summary-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-summary-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* Cabeçalho "título de seção + botão de ação" à direita — usado pela aba
+ * Estatísticas (Histórico) e pelo card da Agulha (Cadastrar/Registrar troca). */
+.stats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stats-header .section-title {
+  margin: 0;
+}
+
+.stats-history-btn {
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Formulários — campos, botões e linhas repetíveis. Global porque qualquer */
+/* tela de cadastro reaproveita (hoje: screens/EditorModal.tsx).            */
+/* ---------------------------------------------------------------------- */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.form-input {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  /* 16px+ evita o zoom automático do iOS ao focar o campo */
+  font-size: max(16px, var(--font-size-base));
+  font-family: inherit;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-accent);
+}
+
+textarea.form-input {
+  resize: none;
+  line-height: var(--line-height-base);
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.form-row > .form-field {
+  flex: 1;
+}
+
+.form-btn {
+  flex: 1;
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.form-btn:disabled {
+  opacity: 0.5;
+}
+
+.form-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.form-btn-secondary {
+  background: var(--color-bg-card);
+  color: var(--color-text-muted);
+}
+
+.form-btn-danger {
+  background: none;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+}
+
+/* botão pequeno "+ adicionar" no fim de uma lista repetível */
+.form-add-btn {
+  align-self: flex-start;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-bg);
+  color: var(--color-accent-strong);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+/* botão quadrado de remover item de uma lista repetível */
+.form-remove-btn {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-faint);
+}
+
+.form-remove-btn:disabled {
+  opacity: 0.35;
+}
+
+/* um item de lista repetível (artista, faixa, selo...) agrupado num card */
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+}
+
+.form-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-faint);
+}
+
+.form-error {
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}

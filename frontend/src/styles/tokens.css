@@ -1,0 +1,104 @@
+/*
+ * Tokens globais de design — ÚNICA fonte de verdade para cor, espaçamento,
+ * tipografia, raio, sombra e z-index do app inteiro.
+ *
+ * Regra do projeto (ver CLAUDE.md): nenhum componente define cor/espaçamento
+ * "cru" (hex, px solto) — sempre referencia uma variável daqui. Pra mudar a
+ * cara do app inteiro, mexe só neste arquivo.
+ */
+
+:root {
+  /* --- cor: paleta "vinil" (fundo escuro, acento vermelho-vinil) — tema
+     padrão do app. Alternável em runtime pelo botão ☀️/🌙 na topbar
+     (ver hooks/useTheme.ts), que troca o atributo data-theme na <html>;
+     os valores do tema claro ficam no bloco [data-theme="light"] logo
+     abaixo. Nenhum componente define cor "crua" — sempre var(--...). --- */
+  --color-bg:            #121014;
+  --color-bg-elevated:   #1c1a20;
+  --color-bg-card:       #221f27;
+  --color-border:        #322e38;
+  --color-text:          #f2eef6;
+  --color-text-muted:    #a79db2;
+  --color-text-faint:    #6f6678;
+
+  --color-accent:        #d1495b;   /* vermelho-vinil — ações primárias, destaque */
+  --color-accent-strong: #ef6b7d;
+  --color-accent-bg:     rgba(209, 73, 91, 0.16);
+
+  --color-vinyl:         #7fb3d5;   /* selo mídia Vinil */
+  --color-cd:            #9fd08a;   /* selo mídia CD */
+
+  --color-success:       #6fcf97;
+  --color-danger:        #eb5757;
+  --color-overlay:       rgba(8, 7, 10, 0.72);
+  --shadow-appshell:     0 0 60px rgba(0, 0, 0, 0.6);
+
+  /* --- tipografia --- */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-xs:   0.72rem;
+  --font-size-sm:   0.84rem;
+  --font-size-base: 0.95rem;
+  --font-size-md:   1.05rem;
+  --font-size-lg:   1.25rem;
+  --font-size-xl:   1.55rem;
+  --font-weight-regular: 400;
+  --font-weight-medium:  550;
+  --font-weight-bold:    700;
+  --line-height-tight: 1.2;
+  --line-height-base:  1.45;
+
+  /* --- espaçamento (escala em rem) --- */
+  --space-2xs: 0.25rem;
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+
+  /* --- raio e sombra --- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card:  0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 -8px 30px rgba(0, 0, 0, 0.5);
+
+  /* --- layout do app-shell --- */
+  --topbar-height:    64px;
+  --bottomnav-height: 64px;
+  --app-max-width:    480px;   /* app-shell centralizado tipo "moldura de celular" em telas largas */
+
+  /* --- z-index (única escala pra não colidir camada) --- */
+  --z-appshell: 1;
+  --z-topbar:   10;
+  --z-bottomnav: 10;
+  --z-modal:    100;
+  --z-orientation-guard: 1000;
+
+  /* --- transições --- */
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+}
+
+/* --- tema claro: só redefine cor/sombra, o resto (tipografia, espaçamento,
+   raio, z-index) é igual nos dois temas --- */
+:root[data-theme="light"] {
+  --color-bg:            #f7f4f8;
+  --color-bg-elevated:   #ffffff;
+  --color-bg-card:       #ffffff;
+  --color-border:        #e2dce6;
+  --color-text:          #221f27;
+  --color-text-muted:    #6f6678;
+  --color-text-faint:    #a79db2;
+
+  --color-accent:        #d1495b;
+  --color-accent-strong: #b23a4c;
+  --color-accent-bg:     rgba(209, 73, 91, 0.12);
+
+  --color-vinyl:         #3e7ca8;
+  --color-cd:            #4a9c3a;
+
+  --color-success:       #2f9e64;
+  --color-danger:        #d64545;
+  --color-overlay:       rgba(40, 34, 45, 0.45);
+  --shadow-appshell:     0 0 40px rgba(60, 40, 50, 0.18);
+}

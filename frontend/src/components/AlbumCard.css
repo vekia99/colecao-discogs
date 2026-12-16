@@ -1,0 +1,58 @@
+.album-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.album-row-cover {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--color-bg-card);
+}
+
+.album-row-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-faint);
+  font-size: var(--font-size-lg);
+}
+
+.album-row-badge {
+  flex: 0 0 auto;
+}
+
+.album-row-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.album-row-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.album-row-artist {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.album-row-plays {
+  flex: 0 0 auto;
+  font-size: var(--font-size-xs);
+  color: var(--color-accent-strong);
+}

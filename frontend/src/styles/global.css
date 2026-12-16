@@ -1,0 +1,133 @@
+@import "./tokens.css";
+@import "./layout.css";
+
+/*
+ * Reset + regras do "app-shell": a página NUNCA rola nem em pé nem deitada —
+ * quem rola, de forma contida, é a área de conteúdo dentro do shell (listas
+ * de álbum/artista). Isso é o que dá a sensação de "aplicativo" em vez de
+ * "site" (ver CLAUDE.md, seção Objetivo).
+ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+  background: var(--color-bg);
+}
+
+/* Alinha os controles NATIVOS do navegador (ícone do <input type="date">,
+   spinners de <input type="number">, etc.) ao tema atual — sem isso, esses
+   ícones vêm sempre no estilo claro do navegador e somem/destoam no tema
+   escuro. Nível global porque vale pra qualquer input do app, não só um
+   componente (ver useTheme.ts, que troca data-theme na <html>). */
+html {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none; /* trava pan/zoom do documento inteiro */
+}
+
+#root {
+  height: 100%;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------------- */
+/* App shell: coluna fixa (topbar / conteúdo / nav), sem rolagem própria.  */
+/* Centralizado como "moldura de celular" em telas largas (desktop).      */
+/* ---------------------------------------------------------------------- */
+
+.app-shell {
+  height: 100dvh;
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  position: relative;
+  overflow: hidden;
+  z-index: var(--z-appshell);
+  box-shadow: var(--shadow-appshell);
+}
+
+.app-content {
+  flex: 1 1 auto;
+  min-height: 0; /* obrigatório pra overflow funcionar dentro de flex */
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Trava de orientação: em paisagem, cobre o app e pede pra girar o        */
+/* aparelho. CSS puro — não depende de permissão de Fullscreen/Screen      */
+/* Orientation API (que o navegador só concede em app instalado).         */
+/* ---------------------------------------------------------------------- */
+
+.orientation-guard {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+  .app-shell {
+    display: none;
+  }
+  .orientation-guard {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-orientation-guard);
+    background: var(--color-bg);
+    color: var(--color-text);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-xl);
+  }
+}
+
+/* barra de rolagem discreta nas áreas de conteúdo contidas */
+.app-content::-webkit-scrollbar {
+  width: 4px;
+}
+.app-content::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+}

@@ -1,0 +1,40 @@
+/* Só o que é específico da tela de edição — campos, botões e cards de lista
+ * repetível vêm das classes globais .form-* (styles/layout.css). */
+
+.editor-list-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.editor-new-btn {
+  align-self: stretch;
+  padding: var(--space-xs);
+  font-size: var(--font-size-sm);
+}
+
+.editor-warning {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-bg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.editor-track-plays {
+  flex: 1;
+  align-self: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-faint);
+}
+
+.editor-track-sheet-btn {
+  align-self: flex-start;
+  padding: var(--space-2xs) var(--space-sm);
+  font-size: var(--font-size-xs);
+}
+
+.editor-delete-btn {
+  margin-top: var(--space-lg);
+}

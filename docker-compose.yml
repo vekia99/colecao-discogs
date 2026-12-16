@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: discogs
+      POSTGRES_PASSWORD: discogs
+      POSTGRES_DB: discogs
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Banco totalmente separado do de desenvolvimento acima (container, volume
+  # e porta próprios) — usado só pelos testes automatizados da rotina de
+  # importação (backend/tests/) e pra rehearsal manual de "baixar e
+  # substituir a coleção" antes de rodar isso pra valer contra o banco real.
+  # Descartável: `docker compose down -v db-test` apaga tudo sem afetar o
+  # banco `db` nem o de produção. Ver README.md, seção "Testando a rotina
+  # de atualização da coleção".
+  db-test:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: discogs
+      POSTGRES_PASSWORD: discogs
+      POSTGRES_DB: discogs_test
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_test:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+  pgdata_test:

@@ -1,0 +1,10 @@
+.orientation-guard-icon {
+  font-size: 3rem;
+  transform: rotate(90deg);
+}
+
+.orientation-guard-text {
+  max-width: 260px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}

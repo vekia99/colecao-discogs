@@ -1,0 +1,94 @@
+.track-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.track-row-info {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.track-row-position {
+  flex: 0 0 auto;
+  width: 28px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.track-row-text {
+  min-width: 0;
+}
+
+.track-row-title {
+  font-size: var(--font-size-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-row-subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-row-meta {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.track-row-duration {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.track-row-duration-estimated {
+  color: var(--color-danger);
+}
+
+.track-row-credits-icon {
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+}
+
+.track-row-count {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* botão "✔ Ouvi": pílula com texto, pra não se confundir com o contador */
+.track-row-play {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-bg);
+  color: var(--color-accent-strong);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.track-row-play:active {
+  transform: scale(0.94);
+}
+
+.track-row-play:disabled {
+  opacity: 0.6;
+}

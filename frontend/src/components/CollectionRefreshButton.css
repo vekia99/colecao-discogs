@@ -1,0 +1,67 @@
+/* Só aparece em telas de desktop — no celular, o app-shell é sempre estreito
+   (ver global.css, --app-max-width), então essa media query reage à largura
+   real da janela/tela, não ao app-shell em si. Mesmo breakpoint que faria
+   sentido pra "isso não é uso no bolso" — mesma ideia do orientation-guard
+   em global.css, que também reage à tela física. */
+.collection-refresh {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .collection-refresh {
+    display: block;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.collection-refresh-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-base);
+  margin-bottom: var(--space-sm);
+}
+
+.collection-refresh-btn {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-bg);
+  color: var(--color-accent-strong);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.collection-refresh-btn:active {
+  transform: scale(0.97);
+}
+
+.collection-refresh-btn-secondary {
+  background: var(--color-bg-card);
+  color: var(--color-text-muted);
+}
+
+.collection-refresh-confirm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.collection-refresh-progress {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.collection-refresh-result {
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+}
+
+.collection-refresh-error {
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
